@@ -1,0 +1,43 @@
+service_type: bgp
+vendor: nokia
+os_version: "25.10"
+root: "/configure/router[router-name=Base]/bgp"
+summary: |
+  BGP on the Base router. Peer-AS lives on the group; families are
+  negotiated per-group; neighbors are keyed by ip-address and reference
+  their group by name.
+required_params:
+  - group_name: string
+  - peer_as: uint32
+optional_params:
+  - router_id: ipv4
+  - peer_ip: ipv4
+  - family: [ipv4, ipv6, evpn]
+leaves:
+  - { path: "/configure/router[router-name=Base]/bgp/admin-state", type: enum, values: [enable, disable] }
+  - { path: "/configure/router[router-name=Base]/bgp/router-id", type: ipv4 }
+  - { path: "/configure/router[router-name=Base]/bgp/autonomous-system", type: uint32 }
+nested:
+  - name: group
+    is_list: true
+    key: group-name
+    leaves:
+      - { path: peer-as, type: uint32, mandatory: true }
+      - { path: admin-state, type: enum, values: [enable, disable] }
+      - { path: family/ipv4, type: boolean }
+      - { path: family/ipv6, type: boolean }
+      - { path: family/evpn, type: boolean }
+      - { path: local-as/as-number, type: uint32 }
+      - { path: description, type: string }
+    nested:
+      - name: neighbor
+        is_list: true
+        key: ip-address
+        leaves:
+          - { path: admin-state, type: enum, values: [enable, disable] }
+          - { path: peer-as, type: uint32 }
+          - { path: description, type: string }
+anti_patterns:
+  - "NEVER use SR Linux style `network-instance default protocols bgp`"
+  - "Peer-AS is a group property in SR OS, not a neighbor property"
+  - "Base-router BGP - for per-VPRN BGP see the vprn facet's nested bgp"

@@ -1,0 +1,915 @@
+{
+ "date": "2026-12-23T00:07:20+03:00",
+ "model": "mlx-community/Qwen3.5-9B-4bit",
+ "machine": "Darwin arm64",
+ "source": "tests/intent_matrix.py",
+ "router": "none",
+ "right_service": 26,
+ "config": 19,
+ "refused": 7,
+ "error": 0,
+ "total": 26,
+ "cases": [
+  {
+   "group": "underlay",
+   "name": "system-hostname",
+   "intent": "Rename PE1 hostname to pe1-prod.",
+   "expected": "system",
+   "right_service": true,
+   "model_calls": 1,
+   "result": "config",
+   "notes": [],
+   "router_status": {
+    "PE1": "unvalidated"
+   },
+   "warnings": [],
+   "config": {
+    "PE1": [
+     "/configure system name pe1-prod"
+    ]
+   },
+   "reply": {
+    "service_type": "system",
+    "service_name": "pe1-prod",
+    "params": {
+     "name": "pe1-prod"
+    },
+    "notes": []
+   },
+   "seconds": 30.1
+  },
+  {
+   "group": "underlay",
+   "name": "ospf-area-0",
+   "intent": "Enable OSPF area 0.0.0.0 on PE1 and PE2 with interfaces system and to_pe2.",
+   "expected": "ospf",
+   "right_service": true,
+   "model_calls": 1,
+   "result": "config",
+   "notes": [
+    "PE2: not in the request, so check: interface-name to_pe1"
+   ],
+   "router_status": {
+    "PE1": "unvalidated",
+    "PE2": "unvalidated"
+   },
+   "warnings": [],
+   "config": {
+    "PE1": [
+     "/configure router \"Base\" ospf \"0\" admin-state enable",
+     "/configure router \"Base\" ospf \"0\" area \"0.0.0.0\" interface \"system\" admin-state enable",
+     "/configure router \"Base\" ospf \"0\" area \"0.0.0.0\" interface \"to_pe2\" admin-state enable"
+    ],
+    "PE2": [
+     "/configure router \"Base\" ospf \"0\" admin-state enable",
+     "/configure router \"Base\" ospf \"0\" area \"0.0.0.0\" interface \"system\" admin-state enable",
+     "/configure router \"Base\" ospf \"0\" area \"0.0.0.0\" interface \"to_pe1\" admin-state enable"
+    ]
+   },
+   "reply": {
+    "service_type": "ospf",
+    "service_name": "0",
+    "params": {
+     "area": "0.0.0.0",
+     "interfaces": [
+      "system",
+      "to_pe2"
+     ]
+    },
+    "notes": []
+   },
+   "seconds": 9.8
+  },
+  {
+   "group": "underlay",
+   "name": "ospf-passive-iface",
+   "intent": "Enable OSPF area 0.0.0.0 on PE1 with passive interface to_client1.",
+   "expected": "ospf",
+   "right_service": true,
+   "model_calls": 1,
+   "result": "config",
+   "notes": [
+    "PE1: not in the request, so check: interface-name system, interface-name to_pe2"
+   ],
+   "router_status": {
+    "PE1": "unvalidated"
+   },
+   "warnings": [],
+   "config": {
+    "PE1": [
+     "/configure router \"Base\" ospf \"0\" admin-state enable",
+     "/configure router \"Base\" ospf \"0\" area \"0.0.0.0\" interface \"system\" admin-state enable",
+     "/configure router \"Base\" ospf \"0\" area \"0.0.0.0\" interface \"to_pe2\" admin-state enable",
+     "/configure router \"Base\" ospf \"0\" area \"0.0.0.0\" interface \"to_client1\" admin-state enable",
+     "/configure router \"Base\" ospf \"0\" area \"0.0.0.0\" interface \"to_client1\" passive true"
+    ]
+   },
+   "reply": {
+    "service_type": "ospf",
+    "service_name": "0",
+    "params": {
+     "area": "0.0.0.0",
+     "interfaces": [
+      "system",
+      "to_pe2"
+     ],
+     "passive_interfaces": [
+      "to_client1"
+     ]
+    },
+    "notes": []
+   },
+   "seconds": 10.2
+  },
+  {
+   "group": "underlay",
+   "name": "isis-level2",
+   "intent": "Enable ISIS level-2 with area 49.0001 on PE1 and PE2 with interfaces system and to_pe2.",
+   "expected": "isis",
+   "right_service": true,
+   "model_calls": 1,
+   "result": "config",
+   "notes": [
+    "PE2: not in the request, so check: interface-name to_pe1"
+   ],
+   "router_status": {
+    "PE1": "unvalidated",
+    "PE2": "unvalidated"
+   },
+   "warnings": [],
+   "config": {
+    "PE1": [
+     "/configure router \"Base\" isis \"0\" admin-state enable",
+     "/configure router \"Base\" isis \"0\" area-address [49.0001]",
+     "/configure router \"Base\" isis \"0\" level-capability 2",
+     "/configure router \"Base\" isis \"0\" interface \"system\" admin-state enable",
+     "/configure router \"Base\" isis \"0\" interface \"to_pe2\" admin-state enable"
+    ],
+    "PE2": [
+     "/configure router \"Base\" isis \"0\" admin-state enable",
+     "/configure router \"Base\" isis \"0\" area-address [49.0001]",
+     "/configure router \"Base\" isis \"0\" level-capability 2",
+     "/configure router \"Base\" isis \"0\" interface \"system\" admin-state enable",
+     "/configure router \"Base\" isis \"0\" interface \"to_pe1\" admin-state enable"
+    ]
+   },
+   "reply": {
+    "service_type": "isis",
+    "service_name": "isis",
+    "params": {
+     "area_address": "49.0001",
+     "level": "level-2",
+     "interfaces": [
+      "system",
+      "to_pe2"
+     ]
+    },
+    "notes": []
+   },
+   "seconds": 8.3
+  },
+  {
+   "group": "underlay",
+   "name": "bgp-ibgp-group",
+   "intent": "Configure iBGP group ibgp on PE1 and PE2 in AS 65000 with neighbors 10.0.0.1 and 10.0.0.2 \u2014 peer each end to the other.",
+   "expected": "bgp",
+   "right_service": true,
+   "model_calls": 1,
+   "result": "refused",
+   "reason": "'neighbors' did not reach the config; 10.0.0.1 did not reach the config; 10.0.0.2 did not reach the config",
+   "reply": {
+    "service_type": "bgp",
+    "service_name": "ibgp",
+    "params": {
+     "group_name": "ibgp",
+     "peer_as": 65000,
+     "interfaces": [
+      "system"
+     ],
+     "family": [
+      "ipv4"
+     ]
+    },
+    "notes": []
+   },
+   "seconds": 10.9
+  },
+  {
+   "group": "underlay",
+   "name": "bgp-ebgp-neighbor",
+   "intent": "Configure an eBGP session between PE1 (AS 65000) and PE2 (AS 65001) \u2014 peer 10.12.0.1 on PE2 and peer 10.12.0.2 on PE1 in group ebgp-peer.",
+   "expected": "bgp",
+   "right_service": true,
+   "model_calls": 1,
+   "result": "refused",
+   "reason": "peer_ip is different on each router, and this request names PE1 and PE2 (name one router per request); 65001 did not reach the config; 10.12.0.2 did not reach the config",
+   "reply": {
+    "service_type": "bgp",
+    "service_name": "ebgp-peer",
+    "params": {
+     "group_name": "ebgp-peer",
+     "peer_as": 65000,
+     "peer_ip": "10.12.0.1",
+     "autonomous_system": 65000,
+     "family": [
+      "ipv4"
+     ]
+    },
+    "notes": []
+   },
+   "seconds": 12.2
+  },
+  {
+   "group": "underlay",
+   "name": "static-route",
+   "intent": "Add a static route 10.77.0.0/24 with next-hop 10.12.0.2 on PE1.",
+   "expected": "static_route",
+   "right_service": true,
+   "model_calls": 1,
+   "result": "config",
+   "notes": [],
+   "router_status": {
+    "PE1": "unvalidated"
+   },
+   "warnings": [],
+   "config": {
+    "PE1": [
+     "/configure router \"Base\" static-routes route \"10.77.0.0/24\" route-type \"unicast\" next-hop \"10.12.0.2\" admin-state enable"
+    ]
+   },
+   "reply": {
+    "service_type": "static_route",
+    "service_name": "10.77.0.0/24",
+    "params": {
+     "prefix": "10.77.0.0/24",
+     "next_hop": "10.12.0.2"
+    },
+    "notes": []
+   },
+   "seconds": 7.4
+  },
+  {
+   "group": "underlay",
+   "name": "static-route-v6",
+   "intent": "Add a static route 2001:db8:77::/48 with next-hop 2001:db8:12::2 on PE1.",
+   "expected": "static_route",
+   "right_service": true,
+   "model_calls": 1,
+   "result": "config",
+   "notes": [],
+   "router_status": {
+    "PE1": "unvalidated"
+   },
+   "warnings": [],
+   "config": {
+    "PE1": [
+     "/configure router \"Base\" static-routes route \"2001:db8:77::/48\" route-type \"unicast\" next-hop \"2001:db8:12::2\" admin-state enable"
+    ]
+   },
+   "reply": {
+    "service_type": "static_route",
+    "service_name": "2001:db8:77::/48",
+    "params": {
+     "prefix": "2001:db8:77::/48",
+     "next_hop": "2001:db8:12::2"
+    },
+    "notes": []
+   },
+   "seconds": 10.0
+  },
+  {
+   "group": "tunnels",
+   "name": "mpls-interfaces",
+   "intent": "Enable MPLS on interfaces system and to_pe2 on PE1 and PE2.",
+   "expected": "mpls",
+   "right_service": true,
+   "model_calls": 1,
+   "result": "config",
+   "notes": [
+    "PE2: not in the request, so check: interface-name to_pe1",
+    "pipeline converged after 1 retry"
+   ],
+   "router_status": {
+    "PE1": "unvalidated",
+    "PE2": "unvalidated"
+   },
+   "warnings": [],
+   "config": {
+    "PE1": [
+     "/configure router \"Base\" rsvp admin-state enable",
+     "/configure router \"Base\" mpls admin-state enable",
+     "/configure router \"Base\" rsvp interface \"system\" admin-state enable",
+     "/configure router \"Base\" mpls interface \"system\" admin-state enable",
+     "/configure router \"Base\" rsvp interface \"to_pe2\" admin-state enable",
+     "/configure router \"Base\" mpls interface \"to_pe2\" admin-state enable"
+    ],
+    "PE2": [
+     "/configure router \"Base\" rsvp admin-state enable",
+     "/configure router \"Base\" mpls admin-state enable",
+     "/configure router \"Base\" rsvp interface \"system\" admin-state enable",
+     "/configure router \"Base\" mpls interface \"system\" admin-state enable",
+     "/configure router \"Base\" rsvp interface \"to_pe1\" admin-state enable",
+     "/configure router \"Base\" mpls interface \"to_pe1\" admin-state enable"
+    ]
+   },
+   "reply": {
+    "service_type": "mpls",
+    "service_name": "mpls",
+    "params": {
+     "interfaces": [
+      "system",
+      "to_pe2"
+     ]
+    },
+    "notes": []
+   },
+   "seconds": 15.5
+  },
+  {
+   "group": "tunnels",
+   "name": "ldp-interfaces",
+   "intent": "Enable LDP on interface to_pe2 on PE1 and PE2.",
+   "expected": "ldp",
+   "right_service": true,
+   "model_calls": 1,
+   "result": "config",
+   "notes": [
+    "PE2: not in the request, so check: ip-int-name to_pe1"
+   ],
+   "router_status": {
+    "PE1": "unvalidated",
+    "PE2": "unvalidated"
+   },
+   "warnings": [],
+   "config": {
+    "PE1": [
+     "/configure router \"Base\" ldp admin-state enable",
+     "/configure router \"Base\" ldp interface-parameters interface \"to_pe2\" admin-state enable"
+    ],
+    "PE2": [
+     "/configure router \"Base\" ldp admin-state enable",
+     "/configure router \"Base\" ldp interface-parameters interface \"to_pe1\" admin-state enable"
+    ]
+   },
+   "reply": {
+    "service_type": "ldp",
+    "service_name": "ldp",
+    "params": {
+     "interfaces": [
+      "to_pe2"
+     ]
+    },
+    "notes": []
+   },
+   "seconds": 3.5
+  },
+  {
+   "group": "tunnels",
+   "name": "mpls-ldp-combined",
+   "intent": "Enable MPLS and LDP on interfaces system and to_pe2 on PE1 and PE2.",
+   "expected": "mpls",
+   "right_service": true,
+   "model_calls": 1,
+   "result": "refused",
+   "reason": "it also asks for LDP: one service at a time",
+   "reply": {
+    "service_type": "mpls",
+    "service_name": "mpls",
+    "params": {
+     "interfaces": [
+      "system",
+      "to_pe2"
+     ]
+    },
+    "notes": []
+   },
+   "seconds": 3.4
+  },
+  {
+   "group": "tunnels",
+   "name": "srte-pcc-init",
+   "intent": "Configure a PCC-initiated SR-TE LSP on PE1 to PE2 endpoint 10.0.0.2 with dynamic path.",
+   "expected": "srte",
+   "right_service": true,
+   "model_calls": 1,
+   "result": "refused",
+   "reason": "to is different on each router, and this request names PE1 and PE2 (name one router per request)",
+   "reply": {
+    "service_type": "srte",
+    "service_name": "srte-pe1-to-pe2",
+    "params": {
+     "to": "10.0.0.2",
+     "init_mode": "pcc",
+     "dynamic": true
+    },
+    "notes": []
+   },
+   "seconds": 3.7
+  },
+  {
+   "group": "tunnels",
+   "name": "srte-pce-init",
+   "intent": "Configure a PCE-initiated SR-TE LSP from PE1 to PE2 endpoint 10.0.0.2 via PCE 10.100.0.1.",
+   "expected": "srte",
+   "right_service": true,
+   "model_calls": 1,
+   "result": "refused",
+   "reason": "PCE-initiated LSPs are not supported",
+   "reply": {
+    "service_type": "srte",
+    "service_name": "pce-initiated-lsp-pe1-pe2",
+    "params": {
+     "to": "10.0.0.2",
+     "init_mode": "pce",
+     "pce_address": "10.100.0.1"
+    },
+    "notes": []
+   },
+   "seconds": 4.5
+  },
+  {
+   "group": "tunnels",
+   "name": "srte-bw-opt",
+   "intent": "Create an SR-TE LSP PE1 to PE2 optimized for bandwidth with min-bandwidth 1 Gbps.",
+   "expected": "srte",
+   "right_service": true,
+   "model_calls": 1,
+   "result": "refused",
+   "reason": "to is different on each router, and this request names PE1 and PE2 (name one router per request); 'bandwidth' is not supported; 'min-bandwidth' is not supported; 'Gbps' is not supported; 1 did not reach the config",
+   "reply": {
+    "service_type": "srte",
+    "service_name": "PE1-to-PE2",
+    "params": {
+     "to": "10.0.0.2",
+     "init_mode": "pcc",
+     "min_bandwidth": "1Gbps"
+    },
+    "notes": []
+   },
+   "seconds": 3.8
+  },
+  {
+   "group": "tunnels",
+   "name": "srte-latency-opt",
+   "intent": "Create an SR-TE LSP PE1 to PE2 optimized for latency using IGP metric te-metric.",
+   "expected": "srte",
+   "right_service": true,
+   "model_calls": 1,
+   "result": "refused",
+   "reason": "to is different on each router, and this request names PE1 and PE2 (name one router per request); metric=latency is not supported for srte; metric_te=te-metric is not supported for srte; 'latency' is not supported; 'metric' is not supported",
+   "reply": {
+    "service_type": "srte",
+    "service_name": "PE1-to-PE2",
+    "params": {
+     "to": "PE2",
+     "init_mode": "pcc",
+     "metric": "latency",
+     "metric_te": "te-metric"
+    },
+    "notes": []
+   },
+   "seconds": 4.0
+  },
+  {
+   "group": "l2",
+   "name": "epipe-pseudowire",
+   "intent": "Build an Epipe pseudowire PLINE-A with service-id 702 between PE1 and PE2, SAP 1/1/c1/1:702.",
+   "expected": "epipe",
+   "right_service": true,
+   "model_calls": 1,
+   "result": "config",
+   "notes": [
+    "PE1: not in the request, so check: customer 1",
+    "PE2: not in the request, so check: customer 1"
+   ],
+   "router_status": {
+    "PE1": "unvalidated",
+    "PE2": "unvalidated"
+   },
+   "warnings": [],
+   "config": {
+    "PE1": [
+     "/configure service epipe \"PLINE-A\" admin-state enable",
+     "/configure service epipe \"PLINE-A\" customer 1",
+     "/configure service epipe \"PLINE-A\" service-id 702",
+     "/configure service epipe \"PLINE-A\" sap \"1/1/c1/1:702\" admin-state enable"
+    ],
+    "PE2": [
+     "/configure service epipe \"PLINE-A\" admin-state enable",
+     "/configure service epipe \"PLINE-A\" customer 1",
+     "/configure service epipe \"PLINE-A\" service-id 702",
+     "/configure service epipe \"PLINE-A\" sap \"1/1/c1/1:702\" admin-state enable"
+    ]
+   },
+   "reply": {
+    "service_type": "epipe",
+    "service_name": "PLINE-A",
+    "params": {
+     "service_id": 702,
+     "customer": "1",
+     "sap": [
+      "1/1/c1/1:702"
+     ]
+    },
+    "notes": []
+   },
+   "seconds": 6.0
+  },
+  {
+   "group": "l2",
+   "name": "epipe-second",
+   "intent": "Create a second Epipe service PLINE-B with service-id 705 between PE1 and PE2.",
+   "expected": "epipe",
+   "right_service": true,
+   "model_calls": 1,
+   "result": "config",
+   "notes": [
+    "PE1: not in the request, so check: customer 1, sap-id 1/1/c1/1:705",
+    "PE2: not in the request, so check: customer 1, sap-id 1/1/c1/1:705"
+   ],
+   "router_status": {
+    "PE1": "unvalidated",
+    "PE2": "unvalidated"
+   },
+   "warnings": [],
+   "config": {
+    "PE1": [
+     "/configure service epipe \"PLINE-B\" admin-state enable",
+     "/configure service epipe \"PLINE-B\" customer 1",
+     "/configure service epipe \"PLINE-B\" service-id 705",
+     "/configure service epipe \"PLINE-B\" sap \"1/1/c1/1:705\" admin-state enable"
+    ],
+    "PE2": [
+     "/configure service epipe \"PLINE-B\" admin-state enable",
+     "/configure service epipe \"PLINE-B\" customer 1",
+     "/configure service epipe \"PLINE-B\" service-id 705",
+     "/configure service epipe \"PLINE-B\" sap \"1/1/c1/1:705\" admin-state enable"
+    ]
+   },
+   "reply": {
+    "service_type": "epipe",
+    "service_name": "PLINE-B",
+    "params": {
+     "service_id": 705,
+     "customer": "1",
+     "sap": [
+      "1/1/c1/1:705",
+      "1/1/c1/1:705"
+     ]
+    },
+    "notes": []
+   },
+   "seconds": 6.5
+  },
+  {
+   "group": "l2",
+   "name": "vpls-bcast-domain",
+   "intent": "Create a VPLS broadcast domain BDOM-1 with service-id 800 on PE1 and PE2.",
+   "expected": "vpls",
+   "right_service": true,
+   "model_calls": 1,
+   "result": "config",
+   "notes": [
+    "PE1: not in the request, so check: customer 1",
+    "PE2: not in the request, so check: customer 1"
+   ],
+   "router_status": {
+    "PE1": "unvalidated",
+    "PE2": "unvalidated"
+   },
+   "warnings": [],
+   "config": {
+    "PE1": [
+     "/configure service vpls \"BDOM-1\" admin-state enable",
+     "/configure service vpls \"BDOM-1\" customer 1",
+     "/configure service vpls \"BDOM-1\" service-id 800"
+    ],
+    "PE2": [
+     "/configure service vpls \"BDOM-1\" admin-state enable",
+     "/configure service vpls \"BDOM-1\" customer 1",
+     "/configure service vpls \"BDOM-1\" service-id 800"
+    ]
+   },
+   "reply": {
+    "service_type": "vpls",
+    "service_name": "BDOM-1",
+    "params": {
+     "service_id": 800,
+     "customer": "1"
+    },
+    "notes": []
+   },
+   "seconds": 6.0
+  },
+  {
+   "group": "l3",
+   "name": "vprn-l3vpn-basic",
+   "intent": "Create L3VPN service ACME-LIVE between PE1 and PE2 with route-distinguisher 65000:1099, customer 1, service-id 1099.",
+   "expected": "vprn",
+   "right_service": true,
+   "model_calls": 1,
+   "result": "config",
+   "notes": [],
+   "router_status": {
+    "PE1": "unvalidated",
+    "PE2": "unvalidated"
+   },
+   "warnings": [],
+   "config": {
+    "PE1": [
+     "/configure service vprn \"ACME-LIVE\" admin-state enable",
+     "/configure service vprn \"ACME-LIVE\" customer 1",
+     "/configure service vprn \"ACME-LIVE\" service-id 1099",
+     "/configure service vprn \"ACME-LIVE\" bgp-ipvpn mpls admin-state enable",
+     "/configure service vprn \"ACME-LIVE\" bgp-ipvpn mpls route-distinguisher 65000:1099"
+    ],
+    "PE2": [
+     "/configure service vprn \"ACME-LIVE\" admin-state enable",
+     "/configure service vprn \"ACME-LIVE\" customer 1",
+     "/configure service vprn \"ACME-LIVE\" service-id 1099",
+     "/configure service vprn \"ACME-LIVE\" bgp-ipvpn mpls admin-state enable",
+     "/configure service vprn \"ACME-LIVE\" bgp-ipvpn mpls route-distinguisher 65000:1099"
+    ]
+   },
+   "reply": {
+    "service_type": "vprn",
+    "service_name": "ACME-LIVE",
+    "params": {
+     "service_id": 1099,
+     "customer": "1",
+     "route_distinguisher": "65000:1099"
+    },
+    "notes": []
+   },
+   "seconds": 9.1
+  },
+  {
+   "group": "l3",
+   "name": "vprn-with-rt",
+   "intent": "Create L3VPN service ACME-RT with RD 65000:2099, route-target target:65000:2099, customer 1, service-id 2099 on PE1 and PE2.",
+   "expected": "vprn",
+   "right_service": true,
+   "model_calls": 1,
+   "result": "config",
+   "notes": [],
+   "router_status": {
+    "PE1": "unvalidated",
+    "PE2": "unvalidated"
+   },
+   "warnings": [],
+   "config": {
+    "PE1": [
+     "/configure service vprn \"ACME-RT\" admin-state enable",
+     "/configure service vprn \"ACME-RT\" customer 1",
+     "/configure service vprn \"ACME-RT\" service-id 2099",
+     "/configure service vprn \"ACME-RT\" bgp-ipvpn mpls admin-state enable",
+     "/configure service vprn \"ACME-RT\" bgp-ipvpn mpls route-distinguisher 65000:2099",
+     "/configure service vprn \"ACME-RT\" bgp-ipvpn mpls vrf-target community target:65000:2099"
+    ],
+    "PE2": [
+     "/configure service vprn \"ACME-RT\" admin-state enable",
+     "/configure service vprn \"ACME-RT\" customer 1",
+     "/configure service vprn \"ACME-RT\" service-id 2099",
+     "/configure service vprn \"ACME-RT\" bgp-ipvpn mpls admin-state enable",
+     "/configure service vprn \"ACME-RT\" bgp-ipvpn mpls route-distinguisher 65000:2099",
+     "/configure service vprn \"ACME-RT\" bgp-ipvpn mpls vrf-target community target:65000:2099"
+    ]
+   },
+   "reply": {
+    "service_type": "vprn",
+    "service_name": "ACME-RT",
+    "params": {
+     "service_id": 2099,
+     "customer": "1",
+     "route_distinguisher": "65000:2099",
+     "route_target": "target:65000:2099"
+    },
+    "notes": []
+   },
+   "seconds": 9.9
+  },
+  {
+   "group": "acl",
+   "name": "ip-filter-drop",
+   "intent": "Create ip-filter id 100 with entry 10 action drop source-prefix 10.99.0.0/16 dest-prefix 10.88.0.0/16 on PE1.",
+   "expected": "ip_filter",
+   "right_service": true,
+   "model_calls": 1,
+   "result": "config",
+   "notes": [
+    "PE1: not in the request, so check: default-action drop for all other traffic"
+   ],
+   "router_status": {
+    "PE1": "unvalidated"
+   },
+   "warnings": [],
+   "config": {
+    "PE1": [
+     "/configure filter ip-filter \"100\" default-action drop",
+     "/configure filter ip-filter \"100\" entry \"10\" match src-ip address 10.99.0.0/16",
+     "/configure filter ip-filter \"100\" entry \"10\" match dst-ip address 10.88.0.0/16",
+     "/configure filter ip-filter \"100\" entry \"10\" action drop"
+    ]
+   },
+   "reply": {
+    "service_type": "ip_filter",
+    "service_name": "ip-filter-100",
+    "params": {
+     "filter_id": 100,
+     "entry_id": 10,
+     "action": "drop",
+     "source_prefix": "10.99.0.0/16",
+     "dest_prefix": "10.88.0.0/16"
+    },
+    "notes": []
+   },
+   "seconds": 5.3
+  },
+  {
+   "group": "acl",
+   "name": "ip-filter-permit",
+   "intent": "Create ip-filter id 101 with entry 20 action forward source-prefix 10.0.0.0/8 on PE1.",
+   "expected": "ip_filter",
+   "right_service": true,
+   "model_calls": 1,
+   "result": "config",
+   "notes": [
+    "PE1: not in the request, so check: default-action drop for all other traffic"
+   ],
+   "router_status": {
+    "PE1": "unvalidated"
+   },
+   "warnings": [],
+   "config": {
+    "PE1": [
+     "/configure filter ip-filter \"101\" default-action drop",
+     "/configure filter ip-filter \"101\" entry \"20\" match src-ip address 10.0.0.0/8",
+     "/configure filter ip-filter \"101\" entry \"20\" action accept"
+    ]
+   },
+   "reply": {
+    "service_type": "ip_filter",
+    "service_name": "ip-filter-101",
+    "params": {
+     "filter_id": 101,
+     "entry_id": 20,
+     "action": "forward",
+     "source_prefix": "10.0.0.0/8"
+    },
+    "notes": []
+   },
+   "seconds": 4.3
+  },
+  {
+   "group": "acl",
+   "name": "ip-filter-tcp-port",
+   "intent": "Create ip-filter id 102 with entry 30 action drop protocol tcp dest-port 22 on PE1 and PE2.",
+   "expected": "ip_filter",
+   "right_service": true,
+   "model_calls": 1,
+   "result": "config",
+   "notes": [
+    "PE1: not in the request, so check: default-action drop for all other traffic",
+    "PE2: not in the request, so check: default-action drop for all other traffic"
+   ],
+   "router_status": {
+    "PE1": "unvalidated",
+    "PE2": "unvalidated"
+   },
+   "warnings": [],
+   "config": {
+    "PE1": [
+     "/configure filter ip-filter \"102\" default-action drop",
+     "/configure filter ip-filter \"102\" entry \"30\" match protocol tcp",
+     "/configure filter ip-filter \"102\" entry \"30\" match dst-port eq 22",
+     "/configure filter ip-filter \"102\" entry \"30\" action drop"
+    ],
+    "PE2": [
+     "/configure filter ip-filter \"102\" default-action drop",
+     "/configure filter ip-filter \"102\" entry \"30\" match protocol tcp",
+     "/configure filter ip-filter \"102\" entry \"30\" match dst-port eq 22",
+     "/configure filter ip-filter \"102\" entry \"30\" action drop"
+    ]
+   },
+   "reply": {
+    "service_type": "ip_filter",
+    "service_name": "ip-filter-102",
+    "params": {
+     "filter_id": 102,
+     "entry_id": 30,
+     "action": "drop",
+     "protocol": "tcp",
+     "dest_port": 22
+    },
+    "notes": []
+   },
+   "seconds": 4.4
+  },
+  {
+   "group": "acl",
+   "name": "ip-filter-icmp",
+   "intent": "Create ip-filter id 103 with entry 40 action forward protocol icmp on PE1.",
+   "expected": "ip_filter",
+   "right_service": true,
+   "model_calls": 1,
+   "result": "config",
+   "notes": [
+    "PE1: not in the request, so check: default-action drop for all other traffic"
+   ],
+   "router_status": {
+    "PE1": "unvalidated"
+   },
+   "warnings": [],
+   "config": {
+    "PE1": [
+     "/configure filter ip-filter \"103\" default-action drop",
+     "/configure filter ip-filter \"103\" entry \"40\" match protocol icmp",
+     "/configure filter ip-filter \"103\" entry \"40\" action accept"
+    ]
+   },
+   "reply": {
+    "service_type": "ip_filter",
+    "service_name": "ip-filter-103",
+    "params": {
+     "filter_id": 103,
+     "entry_id": 40,
+     "action": "forward",
+     "protocol": "icmp"
+    },
+    "notes": []
+   },
+   "seconds": 3.8
+  },
+  {
+   "group": "qos",
+   "name": "qos-sap-ingress-gold",
+   "intent": "Apply QoS sap-ingress policy Gold with queue 1 rate 1000 on PE1.",
+   "expected": "qos",
+   "right_service": true,
+   "model_calls": 1,
+   "result": "config",
+   "notes": [
+    "PE1: not in the request, so check: policy-id 100"
+   ],
+   "router_status": {
+    "PE1": "unvalidated"
+   },
+   "warnings": [],
+   "config": {
+    "PE1": [
+     "/configure qos sap-ingress \"Gold\" policy-id 100",
+     "/configure qos sap-ingress \"Gold\" queue \"1\" rate pir 1000"
+    ]
+   },
+   "reply": {
+    "service_type": "qos",
+    "service_name": "Gold",
+    "params": {
+     "name": "Gold",
+     "queue_id": 1,
+     "rate": 1000
+    },
+    "notes": []
+   },
+   "seconds": 3.3
+  },
+  {
+   "group": "qos",
+   "name": "qos-sap-ingress-silver",
+   "intent": "Apply QoS sap-ingress policy Silver with queue 1 rate 2000 on PE1 and PE2.",
+   "expected": "qos",
+   "right_service": true,
+   "model_calls": 1,
+   "result": "config",
+   "notes": [
+    "PE1: not in the request, so check: policy-id 200",
+    "PE2: not in the request, so check: policy-id 200"
+   ],
+   "router_status": {
+    "PE1": "unvalidated",
+    "PE2": "unvalidated"
+   },
+   "warnings": [],
+   "config": {
+    "PE1": [
+     "/configure qos sap-ingress \"Silver\" policy-id 200",
+     "/configure qos sap-ingress \"Silver\" queue \"1\" rate pir 2000"
+    ],
+    "PE2": [
+     "/configure qos sap-ingress \"Silver\" policy-id 200",
+     "/configure qos sap-ingress \"Silver\" queue \"1\" rate pir 2000"
+    ]
+   },
+   "reply": {
+    "service_type": "qos",
+    "service_name": "Silver",
+    "params": {
+     "queue_id": 1,
+     "rate": 2000
+    },
+    "notes": []
+   },
+   "seconds": 3.4
+  }
+ ]
+}

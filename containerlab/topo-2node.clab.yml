@@ -1,0 +1,87 @@
+# Two SR OS routers with one backbone link and one client each.
+#
+# You supply the router image and its licence:
+#   export SRSIM_IMAGE=<your SR-SIM image> SRSIM_LICENSE=<path to your licence>
+#   sudo -E containerlab deploy -t containerlab/topo-2node.clab.yml
+#
+#   client1 --- PE1 --------------- PE2 --- client2
+#   192.168.100.0/24  10.12.0.0/30  192.168.200.0/24
+
+name: ibn-2node
+
+mgmt:
+  network: ibn-mgmt
+  ipv4-subnet: 172.20.20.0/24
+
+topology:
+  kinds:
+    nokia_srsim:
+      image: ${SRSIM_IMAGE}
+      license: ${SRSIM_LICENSE}
+      type: sr-1
+    linux:
+      image: ghcr.io/srl-labs/network-multitool
+
+  nodes:
+    ### Nokia SR OS PE Routers ###
+    pe1:
+      kind: nokia_srsim
+      mgmt-ipv4: 172.20.20.10
+      startup-config: configs/sros/pe1.partial.txt
+      ports:
+        - 50022:22
+        - 50830:830
+        - 50400:57400
+      labels:
+        vendor: nokia
+        role: pe
+        site: west
+        topology: 2node
+
+    pe2:
+      kind: nokia_srsim
+      mgmt-ipv4: 172.20.20.11
+      startup-config: configs/sros/pe2.partial.txt
+      ports:
+        - 51022:22
+        - 51830:830
+        - 51400:57400
+      labels:
+        vendor: nokia
+        role: pe
+        site: east
+        topology: 2node
+
+    ### CE / Traffic Clients ###
+    client1:
+      kind: linux
+      mgmt-ipv4: 172.20.20.31
+      exec:
+        - ip address add 192.168.100.1/24 dev eth1
+        - ip route add 192.168.200.0/24 via 192.168.100.254
+        - iperf3 -s -p 5201 -D > /tmp/iperf3_1.log
+      group: client
+      labels:
+        role: ce
+        topology: 2node
+
+    client2:
+      kind: linux
+      mgmt-ipv4: 172.20.20.32
+      exec:
+        - ip address add 192.168.200.1/24 dev eth1
+        - ip route add 192.168.100.0/24 via 192.168.200.254
+      group: client
+      labels:
+        role: ce
+        topology: 2node
+
+  links:
+    # SR SIM maps Linux interface "eX-Y-cZ-N" to SR OS port "X/Y/cZ/N".
+    # These must NOT be named eth1/eth2 — those don't bind to data ports.
+    # PE1 <-> PE2 backbone on 1/1/c1/1
+    - endpoints: ["pe1:e1-1-c1-1", "pe2:e1-1-c1-1"]
+    # Client1 <-> PE1 on 1/1/c2/1
+    - endpoints: ["client1:eth1", "pe1:e1-1-c2-1"]
+    # Client2 <-> PE2 on 1/1/c2/1
+    - endpoints: ["client2:eth1", "pe2:e1-1-c2-1"]

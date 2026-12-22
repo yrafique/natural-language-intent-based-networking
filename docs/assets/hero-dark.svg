@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 440" role="img" aria-labelledby="t d">
+<title id="t">Natural-Language Intent-Based Networking</title><desc id="d">A plain-English request, with a line running down to the same config for two routers, PE1 and PE2.</desc>
+<style>.l{stroke-dasharray:1}@media (prefers-reduced-motion:no-preference){.l{animation:draw .9s cubic-bezier(.16,1,.3,1) .3s backwards}}@keyframes draw{from{stroke-dashoffset:1}}</style>
+<rect width="1280" height="440" rx="28" fill="#14141C"/><g transform="translate(0 0)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" x="56" y="64" width="96" height="96" role="img" aria-label="Speech bubble holding two linked routers">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6E6CF0"/><stop offset="1" stop-color="#4B49C8"/></linearGradient></defs>
+<rect width="512" height="512" rx="115" fill="url(#g)"/>
+<path d="M172 112H340A60 60 0 0 1 400 172V268A60 60 0 0 1 340 328H262L188 398V328H172A60 60 0 0 1 112 268V172A60 60 0 0 1 172 112Z" fill="none" stroke="#fff" stroke-width="28" stroke-linejoin="round"/>
+<path d="M196 220H316" stroke="#fff" stroke-width="28" stroke-linecap="round"/><circle cx="196" cy="220" r="30" fill="#fff"/><circle cx="316" cy="220" r="30" fill="#fff"/>
+</svg>
+<text x="56" y="214" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="46" font-weight="700" fill="#F5F5F7" letter-spacing="-1">Natural-Language</text>
+<text x="56" y="264" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="46" font-weight="700" fill="#F5F5F7" letter-spacing="-1">Intent-Based</text>
+<text x="56" y="314" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="46" font-weight="700" fill="#F5F5F7" letter-spacing="-1">Networking</text>
+<text x="56" y="358" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#B0B0BE">Say what the network should do.</text>
+<text x="56" y="390" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#B0B0BE">Review the config it writes.</text>
+<rect x="576" y="48" width="652" height="112" rx="24" fill="#5553D0"/>
+<text x="608" y="96" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="25" font-weight="500" fill="#fff">Create a VPLS broadcast domain BDOM-1</text>
+<text x="608" y="130" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="25" font-weight="500" fill="#fff">with service-id 800 on PE1 and PE2.</text>
+<path class="l" pathLength="1" d="M902 160V178Q902 192 888 192H749Q735 192 735 206V227" fill="none" stroke="#A5A4FF" stroke-width="4"/>
+<path class="l" pathLength="1" d="M902 160V178Q902 192 916 192H1055Q1069 192 1069 206V227" fill="none" stroke="#A5A4FF" stroke-width="4"/>
+<g>
+<rect x="576" y="228" width="318" height="172" rx="20" fill="#1F1F2B" stroke="#3A3A4C" stroke-width="2"/>
+<text x="600" y="264" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#A5A4FF">PE1</text>
+<text x="600" y="302" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" font-weight="400" fill="#F5F5F7">service vpls "BDOM-1"</text>
+<text x="624" y="334" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" font-weight="400" fill="#F5F5F7">service-id 800</text>
+<text x="624" y="366" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" font-weight="400" fill="#F5F5F7">customer 1</text>
+<rect x="910" y="228" width="318" height="172" rx="20" fill="#1F1F2B" stroke="#3A3A4C" stroke-width="2"/>
+<text x="934" y="264" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#A5A4FF">PE2</text>
+<text x="934" y="302" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" font-weight="400" fill="#F5F5F7">service vpls "BDOM-1"</text>
+<text x="958" y="334" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" font-weight="400" fill="#F5F5F7">service-id 800</text>
+<text x="958" y="366" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" font-weight="400" fill="#F5F5F7">customer 1</text>
+</g></g></svg>

@@ -1,0 +1,41 @@
+service_type: vpls
+vendor: nokia
+os_version: "25.10"
+root: "/configure/service/vpls"
+key: service-name
+summary: |
+  Multipoint Layer-2 VPN service (VPLS). Multiple SAPs per PE share a
+  broadcast domain across the backbone. Customer + service-id mandatory.
+required_params:
+  - service_name: string
+  - service_id: uint32
+optional_params:
+  - customer: string
+  - sap: "<port>:<tag>"
+leaves:
+  - { path: "/configure/service/vpls[service-name=NAME]/service-id", type: uint32, mandatory: true }
+  - { path: "/configure/service/vpls[service-name=NAME]/customer", type: leafref, mandatory: true }
+  - { path: "/configure/service/vpls[service-name=NAME]/admin-state", type: enum, values: [enable, disable] }
+  - { path: "/configure/service/vpls[service-name=NAME]/description", type: string }
+nested:
+  - name: sap
+    is_list: true
+    key: sap-id
+    leaves:
+      - { path: admin-state, type: enum, values: [enable, disable] }
+      - { path: description, type: string }
+  - name: bgp-evpn
+    is_list: false
+    leaves:
+      - { path: admin-state, type: enum, values: [enable, disable] }
+    nested:
+      - name: vxlan
+        is_list: true
+        key: instance
+        leaves:
+          - { path: admin-state, type: enum, values: [enable, disable] }
+          - { path: vxlan-instance, type: uint32 }
+anti_patterns:
+  - "VPLS service-name is the list key - wrap in [service-name=\"...\"]"
+  - "VPLS supports multiple SAPs per PE (unlike epipe)"
+  - "For EVPN-VPLS use the bgp-evpn/vxlan nested block, not plain mesh-sdp"

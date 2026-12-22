@@ -1,0 +1,84 @@
+service_type: vprn
+vendor: nokia
+os_version: "25.10"
+root: "/configure/service/vprn"
+key: service-name
+summary: |
+  Layer-3 VPN service (IP-VPN). Customer + service-id are mandatory.
+  Supports nested interfaces -> SAPs and per-VRF BGP / OSPF.
+required_params:
+  - service_name: string
+  - service_id: uint32
+optional_params:
+  - customer: string
+  - route_distinguisher: "<asn:id>"
+  - vrf_target: "target:<asn:id>"
+leaves:
+  - { path: "/configure/service/vprn[service-name=NAME]/service-id", type: uint32, mandatory: true }
+  - { path: "/configure/service/vprn[service-name=NAME]/customer", type: leafref, mandatory: true }
+  - { path: "/configure/service/vprn[service-name=NAME]/admin-state", type: enum, values: [enable, disable] }
+  - { path: "/configure/service/vprn[service-name=NAME]/route-distinguisher", type: string }
+  - { path: "/configure/service/vprn[service-name=NAME]/vrf-target/community", type: string }
+  - { path: "/configure/service/vprn[service-name=NAME]/autonomous-system", type: uint32 }
+  - { path: "/configure/service/vprn[service-name=NAME]/router-id", type: ipv4 }
+nested:
+  - name: interface
+    is_list: true
+    key: interface-name
+    leaves:
+      - { path: port, type: leafref }
+      - { path: ipv4/primary/address, type: ipv4 }
+      - { path: ipv4/primary/prefix-length, type: uint32 }
+      - { path: admin-state, type: enum, values: [enable, disable] }
+      - { path: description, type: string }
+    nested:
+      - name: sap
+        is_list: true
+        key: sap-id
+        leaves:
+          - { path: admin-state, type: enum, values: [enable, disable] }
+          - { path: description, type: string }
+  - name: bgp
+    is_list: false
+    leaves:
+      - { path: autonomous-system, type: uint32 }
+      - { path: router-id, type: ipv4 }
+      - { path: admin-state, type: enum, values: [enable, disable] }
+    nested:
+      - name: group
+        is_list: true
+        key: group-name
+        leaves:
+          - { path: peer-as, type: uint32 }
+          - { path: admin-state, type: enum, values: [enable, disable] }
+          - { path: local-as/as-number, type: uint32 }
+        nested:
+          - name: neighbor
+            is_list: true
+            key: ip-address
+            leaves:
+              - { path: admin-state, type: enum, values: [enable, disable] }
+              - { path: peer-as, type: uint32 }
+              - { path: description, type: string }
+  - name: ospf
+    is_list: true
+    key: ospf-instance
+    leaves:
+      - { path: admin-state, type: enum, values: [enable, disable] }
+      - { path: router-id, type: ipv4 }
+    nested:
+      - name: area
+        is_list: true
+        key: area-id
+        nested:
+          - name: interface
+            is_list: true
+            key: interface-name
+            leaves:
+              - { path: admin-state, type: enum, values: [enable, disable] }
+              - { path: passive, type: boolean }
+anti_patterns:
+  - "NEVER emit `network-instance` (that's SR Linux)"
+  - "service-name is the list key - always wrap in [service-name=\"...\"]"
+  - "SR OS 25.10 prefers `service-name` as the key; numeric service-id is the value"
+  - "Per-VRF BGP lives under the vprn, not /configure/router/bgp"

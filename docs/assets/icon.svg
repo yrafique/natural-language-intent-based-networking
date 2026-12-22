@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Speech bubble holding two linked routers">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6E6CF0"/><stop offset="1" stop-color="#4B49C8"/></linearGradient></defs>
+<rect width="512" height="512" rx="115" fill="url(#g)"/>
+<path d="M172 112H340A60 60 0 0 1 400 172V268A60 60 0 0 1 340 328H262L188 398V328H172A60 60 0 0 1 112 268V172A60 60 0 0 1 172 112Z" fill="none" stroke="#fff" stroke-width="28" stroke-linejoin="round"/>
+<path d="M196 220H316" stroke="#fff" stroke-width="28" stroke-linecap="round"/><circle cx="196" cy="220" r="30" fill="#fff"/><circle cx="316" cy="220" r="30" fill="#fff"/>
+</svg>

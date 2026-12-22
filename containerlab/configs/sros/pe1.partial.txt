@@ -1,0 +1,93 @@
+configure {
+    system {
+        name "pe1"
+        grpc {
+            admin-state enable
+            allow-unsecure-connection
+            gnmi {
+                auto-config-save true
+            }
+        }
+        management-interface {
+            netconf {
+                admin-state enable
+                auto-config-save true
+            }
+        }
+        security {
+            aaa {
+                local-profiles {
+                    profile "administrative" {
+                        default-action permit-all
+                        netconf {
+                            base-op-authorization {
+                                kill-session true
+                                lock true
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    card 1 {
+        card-type iom-1
+        mda 1 {
+            mda-type me6-100gb-qsfp28
+        }
+    }
+    port 1/1/c1 {
+        admin-state enable
+        connector {
+            breakout c1-100g
+        }
+    }
+    port 1/1/c1/1 {
+        admin-state enable
+    }
+    port 1/1/c2 {
+        admin-state enable
+        connector {
+            breakout c1-100g
+        }
+    }
+    port 1/1/c2/1 {
+        admin-state enable
+    }
+    router "Base" {
+        autonomous-system 65000
+        interface "system" {
+            ipv4 {
+                primary {
+                    address 10.0.0.1
+                    prefix-length 32
+                }
+            }
+        }
+        interface "to_pe2" {
+            port 1/1/c1/1
+            ipv4 {
+                primary {
+                    address 10.12.0.1
+                    prefix-length 30
+                }
+            }
+        }
+        interface "to_client1" {
+            port 1/1/c2/1
+            ipv4 {
+                primary {
+                    address 192.168.100.254
+                    prefix-length 24
+                }
+            }
+        }
+        static-routes {
+            route 192.168.200.0/24 route-type unicast {
+                next-hop "10.12.0.2" {
+                    admin-state enable
+                }
+            }
+        }
+    }
+}

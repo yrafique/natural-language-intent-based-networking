@@ -1,0 +1,16 @@
+service_type: system
+vendor: nokia
+os_version: "25.10"
+root: "/configure/system"
+summary: |
+  Global box identity. Note: SR OS 25.x has no top-level `description`
+  leaf under /configure/system — use `location` or `contact` instead.
+required_params:
+  - name: string                 # hostname
+leaves:
+  - { path: "/configure/system/name", type: string, mandatory: true }
+  - { path: "/configure/system/location", type: string }
+  - { path: "/configure/system/contact", type: string }
+anti_patterns:
+  - "/configure/system has no `description` leaf — use `location` instead"
+  - "SR Linux uses /system/name — SR OS uses /configure/system/name"

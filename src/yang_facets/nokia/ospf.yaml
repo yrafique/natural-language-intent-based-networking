@@ -1,0 +1,38 @@
+service_type: ospf
+vendor: nokia
+os_version: "25.10"
+root: "/configure/router[router-name=Base]/ospf[ospf-instance=0]"
+key: ospf-instance
+summary: |
+  OSPFv2 instance 0 on the base router. Area 0.0.0.0 is the backbone.
+  Interfaces are enabled per-area; the `system` interface must be
+  included for the router-id to be advertised.
+required_params:
+  - area: "0.0.0.0"
+optional_params:
+  - interfaces: [string]
+  - passive_interfaces: [string]
+leaves:
+  - { path: "/configure/router[router-name=Base]/ospf[ospf-instance=0]/admin-state", type: enum, values: [enable, disable] }
+  - { path: "/configure/router[router-name=Base]/ospf[ospf-instance=0]/router-id", type: ipv4 }
+  - { path: "/configure/router[router-name=Base]/ospf[ospf-instance=0]/asbr", type: boolean }
+nested:
+  - name: area
+    is_list: true
+    key: area-id
+    leaves:
+      - { path: admin-state, type: enum, values: [enable, disable] }
+      - { path: area-type, type: enum, values: [standard, stub, nssa] }
+    nested:
+      - name: interface
+        is_list: true
+        key: interface-name
+        leaves:
+          - { path: admin-state, type: enum, values: [enable, disable] }
+          - { path: passive, type: boolean }
+          - { path: interface-type, type: enum, values: [broadcast, point-to-point, non-broadcast] }
+          - { path: metric, type: uint32 }
+anti_patterns:
+  - "OSPF area id is dotted-quad - write `0.0.0.0`, not `0`"
+  - "NEVER omit the `system` interface - router-id won't advertise"
+  - "ospf-instance is the top-level list key (0 for the default instance)"

@@ -1,0 +1,29 @@
+service_type: epipe
+vendor: nokia
+os_version: "25.10"
+root: "/configure/service/epipe"
+key: service-name
+summary: |
+  Point-to-point L2VPN service. Two SAPs (one per PE) bound to the same
+  service-id form the pseudowire. Customer + service-id are mandatory.
+required_params:
+  - service_name: string
+  - service_id: uint32
+optional_params:
+  - customer: string
+  - sap: "<port>:<tag>"
+leaves:
+  - { path: "/configure/service/epipe[service-name=NAME]/service-id", type: uint32, mandatory: true }
+  - { path: "/configure/service/epipe[service-name=NAME]/customer", type: leafref, mandatory: true }
+  - { path: "/configure/service/epipe[service-name=NAME]/admin-state", type: enum, values: [enable, disable] }
+  - { path: "/configure/service/epipe[service-name=NAME]/description", type: string }
+nested:
+  - name: sap
+    is_list: true
+    key: sap-id
+    leaves:
+      - { path: admin-state, type: enum, values: [enable, disable] }
+      - { path: description, type: string }
+anti_patterns:
+  - "Epipe is point-to-point - exactly 2 SAPs, never more"
+  - "SAP port must already be hybrid/dot1q for tagged SAPs"

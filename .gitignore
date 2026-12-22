@@ -1,0 +1,18 @@
+# Supplied by you, never committed
+.env
+*.lic
+license*.txt
+licenses/
+*.yang
+!tests/**/*.yang
+
+# Generated
+cache/
+clab-*/
+intent_results.json
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
