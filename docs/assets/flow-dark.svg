@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1364" role="img" aria-labelledby="t d"><title id="t">What happens to a request</title><desc id="d">Each gate and its way out: a bad reply or failed structure check goes back to the model, up to three times. A request the config would not meet in full is refused at once. A reachable lab router validates and discards.</desc><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12131C"/><stop offset="1" stop-color="#191A27"/></linearGradient><filter id="s1" x="-20%" y="-30%" width="140%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#000000" flood-opacity=".45"/></filter><filter id="s2" x="-20%" y="-30%" width="140%" height="180%"><feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000000" flood-opacity=".45"/></filter><marker id="m-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1.5 1.5L8 5L1.5 8.5" fill="none" stroke="#A9A7FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="m-stop" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1.5 1.5L8 5L1.5 8.5" fill="none" stroke="#FF9C91" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="m-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1.5 1.5L8 5L1.5 8.5" fill="none" stroke="#A9AAC0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect width="1280" height="1364" rx="36" fill="url(#bg)"/>
+<rect x="392" y="40" width="476" height="84" rx="42.0" fill="#5452CF" filter="url(#s1)" />
+<text x="630" y="90" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="650" fill="#FFFFFF" text-anchor="middle">Your request, in English</text>
+<path d="M630 126V154" fill="none" stroke="#A9A7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m-accent)"/>
+<path d="M414 160H846L868 202.0L846 244H414L392 202.0Z" fill="#1D1F2D" stroke="#A9A7FF" stroke-width="2.2" stroke-linejoin="round" filter="url(#s1)"/>
+<text x="630" y="195" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="650" fill="#ECECF6" text-anchor="middle">Does it name a lab router?</text>
+<text x="630" y="224" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" font-weight="400" fill="#A9AAC0" text-anchor="middle" xml:space="preserve" textLength="72.0" lengthAdjust="spacingAndGlyphs">ibn.py</text>
+<path d="M630 246V274" fill="none" stroke="#A9A7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m-accent)"/>
+<text x="644" y="269" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#A9AAC0">yes</text>
+<rect x="948" y="164" width="292" height="76" rx="18" fill="#45262B" />
+<text x="968" y="196" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#FF9C91">Error</text>
+<text x="968" y="223" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#ECECF6">name PE1 or PE2</text>
+<path d="M870 202H942" fill="none" stroke="#FF9C91" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m-stop)"/>
+<text x="906" y="190" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#A9AAC0" text-anchor="middle">no</text>
+<rect x="392" y="280" width="476" height="84" rx="18" fill="#1D1F2D" stroke="#383B52" stroke-width="1.5" filter="url(#s1)" />
+<text x="630" y="315" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="650" fill="#ECECF6" text-anchor="middle">Ask the model for JSON</text>
+<text x="630" y="344" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" font-weight="400" fill="#A9AAC0" text-anchor="middle" xml:space="preserve" textLength="204.0" lengthAdjust="spacingAndGlyphs">agent_pipeline.py</text>
+<path d="M630 366V394" fill="none" stroke="#A9A7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m-accent)"/>
+<rect x="948" y="284" width="292" height="76" rx="18" fill="#45262B" />
+<text x="968" y="316" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#FF9C91">Error</text>
+<text x="968" y="343" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#ECECF6">no usable reply in 4 tries</text>
+<path d="M870 322H942" fill="none" stroke="#FF9C91" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m-stop)"/>
+<path d="M414 400H846L868 442.0L846 484H414L392 442.0Z" fill="#1D1F2D" stroke="#A9A7FF" stroke-width="2.2" stroke-linejoin="round" filter="url(#s1)"/>
+<text x="630" y="435" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="650" fill="#ECECF6" text-anchor="middle">Is it a valid IntentExtraction?</text>
+<text x="630" y="464" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" font-weight="400" fill="#A9AAC0" text-anchor="middle" xml:space="preserve" textLength="168.0" lengthAdjust="spacingAndGlyphs">models/base.py</text>
+<path d="M630 486V514" fill="none" stroke="#A9A7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m-accent)"/>
+<text x="644" y="509" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#A9AAC0">yes</text>
+<path d="M414 520H846L868 562.0L846 604H414L392 562.0Z" fill="#1D1F2D" stroke="#A9A7FF" stroke-width="2.2" stroke-linejoin="round" filter="url(#s1)"/>
+<text x="630" y="555" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="650" fill="#ECECF6" text-anchor="middle">Can a mapper write it?</text>
+<text x="630" y="584" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" font-weight="400" fill="#A9AAC0" text-anchor="middle" xml:space="preserve" textLength="156.0" lengthAdjust="spacingAndGlyphs">yang_tools.py</text>
+<path d="M630 606V634" fill="none" stroke="#A9A7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m-accent)"/>
+<text x="644" y="629" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#A9AAC0">yes</text>
+<rect x="948" y="524" width="292" height="76" rx="18" fill="#45262B" />
+<text x="968" y="556" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#FF9C91">Refused</text>
+<text x="968" y="583" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#ECECF6">not something it can write</text>
+<path d="M870 562H942" fill="none" stroke="#FF9C91" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m-stop)"/>
+<text x="906" y="550" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#A9AAC0" text-anchor="middle">no</text>
+<path d="M414 640H846L868 682.0L846 724H414L392 682.0Z" fill="#1D1F2D" stroke="#A9A7FF" stroke-width="2.2" stroke-linejoin="round" filter="url(#s1)"/>
+<text x="630" y="675" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="650" fill="#ECECF6" text-anchor="middle">Do the 7 structure checks pass?</text>
+<text x="630" y="704" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" font-weight="400" fill="#A9AAC0" text-anchor="middle" xml:space="preserve" textLength="228.0" lengthAdjust="spacingAndGlyphs">agent_validators.py</text>
+<path d="M630 726V754" fill="none" stroke="#A9A7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m-accent)"/>
+<text x="644" y="749" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#A9AAC0">yes</text>
+<rect x="948" y="644" width="292" height="76" rx="18" fill="#45262B" />
+<text x="968" y="676" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#FF9C91">Refused</text>
+<text x="968" y="703" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#ECECF6">still failing after 4 tries</text>
+<path d="M870 682H942" fill="none" stroke="#FF9C91" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m-stop)"/>
+<text x="906" y="670" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#A9AAC0" text-anchor="middle">no</text>
+<path d="M414 760H846L868 802.0L846 844H414L392 802.0Z" fill="#1D1F2D" stroke="#A9A7FF" stroke-width="2.2" stroke-linejoin="round" filter="url(#s1)"/>
+<text x="630" y="795" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="650" fill="#ECECF6" text-anchor="middle">Is all of the request in it?</text>
+<text x="630" y="824" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" font-weight="400" fill="#A9AAC0" text-anchor="middle" xml:space="preserve" textLength="192.0" lengthAdjust="spacingAndGlyphs">request_check.py</text>
+<path d="M630 846V874" fill="none" stroke="#A9A7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m-accent)"/>
+<text x="644" y="869" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#A9AAC0">yes</text>
+<rect x="948" y="764" width="292" height="76" rx="18" fill="#45262B" />
+<text x="968" y="796" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#FF9C91">Refused</text>
+<text x="968" y="823" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#ECECF6">at once, with no retry</text>
+<path d="M870 802H942" fill="none" stroke="#FF9C91" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m-stop)"/>
+<text x="906" y="790" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#A9AAC0" text-anchor="middle">no</text>
+<rect x="392" y="880" width="476" height="84" rx="18" fill="#1D1F2D" stroke="#383B52" stroke-width="1.5" filter="url(#s1)" />
+<text x="630" y="915" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="650" fill="#ECECF6" text-anchor="middle">Add notes for you</text>
+<text x="630" y="944" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" font-weight="400" fill="#A9AAC0" text-anchor="middle" xml:space="preserve" textLength="324.0" lengthAdjust="spacingAndGlyphs">cli_lint, yangson_validator</text>
+<path d="M630 966V994" fill="none" stroke="#A9A7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m-accent)"/>
+<path d="M414 1000H846L868 1042.0L846 1084H414L392 1042.0Z" fill="#1D1F2D" stroke="#A9A7FF" stroke-width="2.2" stroke-linejoin="round" filter="url(#s1)"/>
+<text x="630" y="1035" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="650" fill="#ECECF6" text-anchor="middle">Can it reach the lab router?</text>
+<text x="630" y="1064" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" font-weight="400" fill="#A9AAC0" text-anchor="middle" xml:space="preserve" textLength="156.0" lengthAdjust="spacingAndGlyphs">router_ssh.py</text>
+<path d="M630 1086V1114" fill="none" stroke="#A9A7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m-accent)"/>
+<text x="644" y="1109" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#A9AAC0">yes</text>
+<rect x="948" y="1004" width="292" height="76" rx="18" fill="#1D1F2D" stroke="#383B52" stroke-width="1.5" />
+<text x="968" y="1036" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#ECECF6">unvalidated</text>
+<text x="968" y="1063" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#ECECF6">config printed, not checked</text>
+<path d="M870 1042H942" fill="none" stroke="#A9AAC0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m-muted)"/>
+<text x="906" y="1030" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#A9AAC0" text-anchor="middle">no</text>
+<path d="M414 1120H846L868 1162.0L846 1204H414L392 1162.0Z" fill="#1D1F2D" stroke="#A9A7FF" stroke-width="2.2" stroke-linejoin="round" filter="url(#s1)"/>
+<text x="630" y="1155" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="650" fill="#ECECF6" text-anchor="middle">Does validate accept it?</text>
+<text x="630" y="1184" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" font-weight="400" fill="#A9AAC0" text-anchor="middle" xml:space="preserve" textLength="312.0" lengthAdjust="spacingAndGlyphs">configure private, discard</text>
+<path d="M630 1206V1234" fill="none" stroke="#A9A7FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m-accent)"/>
+<text x="644" y="1229" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#A9AAC0">yes</text>
+<rect x="948" y="1124" width="292" height="76" rx="18" fill="#45262B" />
+<text x="968" y="1156" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#FF9C91">failed</text>
+<text x="968" y="1183" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#ECECF6">config and router's message</text>
+<path d="M870 1162H942" fill="none" stroke="#FF9C91" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m-stop)"/>
+<text x="906" y="1150" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#A9AAC0" text-anchor="middle">no</text>
+<rect x="392" y="1240" width="476" height="84" rx="42.0" fill="#5452CF" filter="url(#s1)" />
+<text x="630" y="1290" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="650" fill="#FFFFFF" text-anchor="middle">validated, never committed</text>
+<path d="M390 682L144 682Q120 682 120 658L120 346Q120 322 144 322L384 322" fill="none" stroke="#FF9C91" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 8" marker-end="url(#m-stop)"/>
+<path d="M390 442H120" fill="none" stroke="#FF9C91" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 8"/>
+<text x="142" y="430" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#FF9C91">not valid</text>
+<path d="M390 562H120" fill="none" stroke="#FF9C91" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 8"/>
+<text x="142" y="550" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#FF9C91">value missing</text>
+<text x="142" y="670" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#FF9C91">check failed</text>
+<text x="142" y="282" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#ECECF6">Back to the model with</text>
+<text x="142" y="308" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#ECECF6">the reason, up to 3 times</text>
+</svg>

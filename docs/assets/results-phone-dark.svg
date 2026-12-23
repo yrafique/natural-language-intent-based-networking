@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 1712" role="img" aria-labelledby="t d"><title id="t">26 example requests</title><desc id="d">19 became config and 7 were refused.</desc><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12131C"/><stop offset="1" stop-color="#191A27"/></linearGradient><filter id="s1" x="-20%" y="-30%" width="140%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#000000" flood-opacity=".45"/></filter><filter id="s2" x="-20%" y="-30%" width="140%" height="180%"><feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000000" flood-opacity=".45"/></filter><marker id="m-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1.5 1.5L8 5L1.5 8.5" fill="none" stroke="#A9A7FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="m-stop" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1.5 1.5L8 5L1.5 8.5" fill="none" stroke="#FF9C91" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="m-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1.5 1.5L8 5L1.5 8.5" fill="none" stroke="#A9AAC0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect width="640" height="1712" rx="36" fill="url(#bg)"/>
+<text x="22" y="60" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#ECECF6" letter-spacing="-0.2">Underlay</text>
+<rect x="22" y="80" width="140" height="168" rx="16" fill="#1D1F2D" stroke="#383B52" stroke-width="1.5" filter="url(#s1)" />
+<text x="35" y="110" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="600" fill="#ECECF6">Hostname</text>
+<rect x="35" y="154" width="27.3953" height="6" rx="3" fill="#A9A7FF" />
+<rect x="174" y="80" width="140" height="168" rx="16" fill="#1D1F2D" stroke="#383B52" stroke-width="1.5" filter="url(#s1)" />
+<text x="187" y="110" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="600" fill="#ECECF6">OSPF in</text>
+<text x="187" y="134" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="600" fill="#ECECF6">area 0</text>
+<rect x="187" y="154" width="45.9535" height="6" rx="3" fill="#A9A7FF" />
+<rect x="187" y="167" width="76" height="6" rx="3" fill="#A9A7FF" />
+<rect x="187" y="180" width="76" height="6" rx="3" fill="#A9A7FF" />
+<rect x="326" y="80" width="140" height="168" rx="16" fill="#1D1F2D" stroke="#383B52" stroke-width="1.5" filter="url(#s1)" />
+<text x="339" y="110" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="600" fill="#ECECF6">OSPF</text>
+<text x="339" y="134" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="600" fill="#ECECF6">passive</text>
+<rect x="339" y="154" width="45.9535" height="6" rx="3" fill="#A9A7FF" />
+<rect x="339" y="167" width="76" height="6" rx="3" fill="#A9A7FF" />
+<rect x="339" y="180" width="76" height="6" rx="3" fill="#A9A7FF" />
+<rect x="339" y="193" width="79.5349" height="6" rx="3" fill="#A9A7FF" />
+<rect x="339" y="206" width="74.2326" height="6" rx="3" fill="#A9A7FF" />
+<rect x="478" y="80" width="140" height="168" rx="16" fill="#1D1F2D" stroke="#383B52" stroke-width="1.5" filter="url(#s1)" />
+<text x="491" y="110" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="600" fill="#ECECF6">IS-IS level 2</text>
+<rect x="491" y="154" width="45.9535" height="6" rx="3" fill="#A9A7FF" />
+<rect x="491" y="167" width="49.4884" height="6" rx="3" fill="#A9A7FF" />
+<rect x="491" y="180" width="45.9535" height="6" rx="3" fill="#A9A7FF" />
+<rect x="491" y="193" width="62.7442" height="6" rx="3" fill="#A9A7FF" />
+<rect x="491" y="206" width="62.7442" height="6" rx="3" fill="#A9A7FF" />
+<rect x="22" y="260" width="140" height="168" rx="16" fill="none" stroke="#FF9C91" stroke-width="2" stroke-dasharray="3 8" />
+<text x="35" y="290" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="600" fill="#ECECF6">iBGP group</text>
+<text x="35" y="386" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="650" fill="#FF9C91">refused:</text>
+<text x="35" y="410" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="400" fill="#FF9C91">values lost</text>
+<rect x="174" y="260" width="140" height="168" rx="16" fill="none" stroke="#FF9C91" stroke-width="2" stroke-dasharray="3 8" />
+<text x="187" y="290" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="600" fill="#ECECF6">eBGP</text>
+<text x="187" y="314" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="600" fill="#ECECF6">neighbor</text>
+<text x="187" y="386" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="650" fill="#FF9C91">refused:</text>
+<text x="187" y="410" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="400" fill="#FF9C91">two routers</text>
+<rect x="326" y="260" width="140" height="168" rx="16" fill="#1D1F2D" stroke="#383B52" stroke-width="1.5" filter="url(#s1)" />
+<text x="339" y="290" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="600" fill="#ECECF6">Static route</text>
+<text x="339" y="314" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="600" fill="#ECECF6">IPv4</text>
+<rect x="339" y="334" width="106.047" height="6" rx="3" fill="#A9A7FF" />
+<rect x="478" y="260" width="140" height="168" rx="16" fill="#1D1F2D" stroke="#383B52" stroke-width="1.5" filter="url(#s1)" />
+<text x="491" y="290" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="600" fill="#ECECF6">Static route</text>
+<text x="491" y="314" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="600" fill="#ECECF6">IPv6</text>
+<rect x="491" y="334" width="114" height="6" rx="3" fill="#A9A7FF" />
+<text x="22" y="478" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#ECECF6" letter-spacing="-0.2">Tunnels</text>
+<rect x="22" y="498" width="140" height="168" rx="16" fill="#1D1F2D" stroke="#383B52" stroke-width="1.5" filter="url(#s1)" />
+<text x="35" y="528" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="600" fill="#ECECF6">MPLS</text>
+<text x="35" y="552" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="600" fill="#ECECF6">interfaces</text>
+<rect x="35" y="572" width="42.4186" height="6" rx="3" fill="#A9A7FF" />
+<rect x="35" y="585" width="42.4186" height="6" rx="3" fill="#A9A7FF" />
+<rect x="35" y="598" width="59.2093" height="6" rx="3" fill="#A9A7FF" />
+<rect x="35" y="611" width="59.2093" height="6" rx="3" fill="#A9A7FF" />
+<rect x="35" y="624" width="59.2093" height="6" rx="3" fill="#A9A7FF" />
+<rect x="35" y="637" width="59.2093" height="6" rx="3" fill="#A9A7FF" />
+<rect x="174" y="498" width="140" height="168" rx="16" fill="#1D1F2D" stroke="#383B52" stroke-width="1.5" filter="url(#s1)" />
+<text x="187" y="528" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="600" fill="#ECECF6">LDP</text>
+<text x="187" y="552" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="600" fill="#ECECF6">interface</text>
+<rect x="187" y="572" width="41.5349" height="6" rx="3" fill="#A9A7FF" />
+<rect x="187" y="585" width="76.8837" height="6" rx="3" fill="#A9A7FF" />
+<rect x="326" y="498" width="140" height="168" rx="16" fill="none" stroke="#FF9C91" stroke-width="2" stroke-dasharray="3 8" />
+<text x="339" y="528" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="600" fill="#ECECF6">MPLS and</text>
+<text x="339" y="552" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="600" fill="#ECECF6">LDP</text>
+<text x="339" y="624" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="650" fill="#FF9C91">refused:</text>
+<text x="339" y="648" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="400" fill="#FF9C91">two services</text>
+<rect x="478" y="498" width="140" height="168" rx="16" fill="none" stroke="#FF9C91" stroke-width="2" stroke-dasharray="3 8" />
+<text x="491" y="528" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="600" fill="#ECECF6">SR-TE by</text>
+<text x="491" y="552" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="600" fill="#ECECF6">PCC</text>
+<text x="491" y="624" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="650" fill="#FF9C91">refused:</text>
+<text x="491" y="648" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="400" fill="#FF9C91">two routers</text>
+<rect x="22" y="678" width="140" height="168" rx="16" fill="none" stroke="#FF9C91" stroke-width="2" stroke-dasharray="3 8" />
+<text x="35" y="708" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="600" fill="#ECECF6">SR-TE by</text>
+<text x="35" y="732" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="600" fill="#ECECF6">PCE</text>
+<text x="35" y="804" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="650" fill="#FF9C91">refused:</text>
+<text x="35" y="828" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="400" fill="#FF9C91">no PCE</text>
+<rect x="174" y="678" width="140" height="168" rx="16" fill="none" stroke="#FF9C91" stroke-width="2" stroke-dasharray="3 8" />
+<text x="187" y="708" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="600" fill="#ECECF6">SR-TE</text>
+<text x="187" y="732" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="600" fill="#ECECF6">bandwidth</text>
+<text x="187" y="804" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="650" fill="#FF9C91">refused:</text>
+<text x="187" y="828" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="400" fill="#FF9C91">no bandwidth</text>
+<rect x="326" y="678" width="140" height="168" rx="16" fill="none" stroke="#FF9C91" stroke-width="2" stroke-dasharray="3 8" />
+<text x="339" y="708" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="600" fill="#ECECF6">SR-TE</text>
+<text x="339" y="732" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="600" fill="#ECECF6">latency</text>
+<text x="339" y="804" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="650" fill="#FF9C91">refused:</text>
+<text x="339" y="828" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="400" fill="#FF9C91">no latency</text>
+<text x="22" y="896" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#ECECF6" letter-spacing="-0.2">Layer 2 and Layer 3 services</text>
+<rect x="22" y="916" width="140" height="168" rx="16" fill="#1D1F2D" stroke="#383B52" stroke-width="1.5" filter="url(#s1)" />
+<text x="35" y="946" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="600" fill="#ECECF6">Epipe with</text>
+<text x="35" y="970" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="600" fill="#ECECF6">SAP</text>
+<rect x="35" y="990" width="46.8372" height="6" rx="3" fill="#A9A7FF" />
+<rect x="35" y="1003" width="39.7674" height="6" rx="3" fill="#A9A7FF" />
+<rect x="35" y="1016" width="43.3023" height="6" rx="3" fill="#A9A7FF" />
+<rect x="35" y="1029" width="63.6279" height="6" rx="3" fill="#A9A7FF" />
+<rect x="174" y="916" width="140" height="168" rx="16" fill="#1D1F2D" stroke="#383B52" stroke-width="1.5" filter="url(#s1)" />
+<text x="187" y="946" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="600" fill="#ECECF6">Second</text>
+<text x="187" y="970" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="600" fill="#ECECF6">Epipe</text>
+<rect x="187" y="990" width="46.8372" height="6" rx="3" fill="#A9A7FF" />
+<rect x="187" y="1003" width="39.7674" height="6" rx="3" fill="#A9A7FF" />
+<rect x="187" y="1016" width="43.3023" height="6" rx="3" fill="#A9A7FF" />
+<rect x="187" y="1029" width="63.6279" height="6" rx="3" fill="#A9A7FF" />
+<rect x="326" y="916" width="140" height="168" rx="16" fill="#1D1F2D" stroke="#383B52" stroke-width="1.5" filter="url(#s1)" />
+<text x="339" y="946" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="600" fill="#ECECF6">VPLS</text>
+<text x="339" y="970" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="600" fill="#ECECF6">domain</text>
+<rect x="339" y="990" width="45.0698" height="6" rx="3" fill="#A9A7FF" />
+<rect x="339" y="1003" width="38" height="6" rx="3" fill="#A9A7FF" />
+<rect x="339" y="1016" width="41.5349" height="6" rx="3" fill="#A9A7FF" />
+<rect x="478" y="916" width="140" height="168" rx="16" fill="#1D1F2D" stroke="#383B52" stroke-width="1.5" filter="url(#s1)" />
+<text x="491" y="946" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="600" fill="#ECECF6">L3VPN</text>
+<rect x="491" y="990" width="47.7209" height="6" rx="3" fill="#A9A7FF" />
+<rect x="491" y="1003" width="40.6512" height="6" rx="3" fill="#A9A7FF" />
+<rect x="491" y="1016" width="45.0698" height="6" rx="3" fill="#A9A7FF" />
+<rect x="491" y="1029" width="60.9767" height="6" rx="3" fill="#A9A7FF" />
+<rect x="491" y="1042" width="71.5814" height="6" rx="3" fill="#A9A7FF" />
+<rect x="22" y="1096" width="140" height="168" rx="16" fill="#1D1F2D" stroke="#383B52" stroke-width="1.5" filter="url(#s1)" />
+<text x="35" y="1126" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="600" fill="#ECECF6">L3VPN</text>
+<text x="35" y="1150" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="600" fill="#ECECF6">route target</text>
+<rect x="35" y="1170" width="45.9535" height="6" rx="3" fill="#A9A7FF" />
+<rect x="35" y="1183" width="38.8837" height="6" rx="3" fill="#A9A7FF" />
+<rect x="35" y="1196" width="43.3023" height="6" rx="3" fill="#A9A7FF" />
+<rect x="35" y="1209" width="59.2093" height="6" rx="3" fill="#A9A7FF" />
+<rect x="35" y="1222" width="69.814" height="6" rx="3" fill="#A9A7FF" />
+<rect x="35" y="1235" width="76.8837" height="6" rx="3" fill="#A9A7FF" />
+<text x="22" y="1314" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#ECECF6" letter-spacing="-0.2">Filters and QoS</text>
+<rect x="22" y="1334" width="140" height="168" rx="16" fill="#1D1F2D" stroke="#383B52" stroke-width="1.5" filter="url(#s1)" />
+<text x="35" y="1364" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="600" fill="#ECECF6">Drop by</text>
+<text x="35" y="1388" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="600" fill="#ECECF6">prefix</text>
+<rect x="35" y="1408" width="46.8372" height="6" rx="3" fill="#A9A7FF" />
+<rect x="35" y="1421" width="68.9302" height="6" rx="3" fill="#A9A7FF" />
+<rect x="35" y="1434" width="68.9302" height="6" rx="3" fill="#A9A7FF" />
+<rect x="35" y="1447" width="49.4884" height="6" rx="3" fill="#A9A7FF" />
+<rect x="174" y="1334" width="140" height="168" rx="16" fill="#1D1F2D" stroke="#383B52" stroke-width="1.5" filter="url(#s1)" />
+<text x="187" y="1364" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="600" fill="#ECECF6">Allow by</text>
+<text x="187" y="1388" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="600" fill="#ECECF6">prefix</text>
+<rect x="187" y="1408" width="46.8372" height="6" rx="3" fill="#A9A7FF" />
+<rect x="187" y="1421" width="67.1628" height="6" rx="3" fill="#A9A7FF" />
+<rect x="187" y="1434" width="51.2558" height="6" rx="3" fill="#A9A7FF" />
+<rect x="326" y="1334" width="140" height="168" rx="16" fill="#1D1F2D" stroke="#383B52" stroke-width="1.5" filter="url(#s1)" />
+<text x="339" y="1364" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="600" fill="#ECECF6">Drop SSH</text>
+<rect x="339" y="1408" width="46.8372" height="6" rx="3" fill="#A9A7FF" />
+<rect x="339" y="1421" width="55.6744" height="6" rx="3" fill="#A9A7FF" />
+<rect x="339" y="1434" width="57.4419" height="6" rx="3" fill="#A9A7FF" />
+<rect x="339" y="1447" width="49.4884" height="6" rx="3" fill="#A9A7FF" />
+<rect x="478" y="1334" width="140" height="168" rx="16" fill="#1D1F2D" stroke="#383B52" stroke-width="1.5" filter="url(#s1)" />
+<text x="491" y="1364" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="600" fill="#ECECF6">Allow ICMP</text>
+<rect x="491" y="1408" width="46.8372" height="6" rx="3" fill="#A9A7FF" />
+<rect x="491" y="1421" width="56.5581" height="6" rx="3" fill="#A9A7FF" />
+<rect x="491" y="1434" width="51.2558" height="6" rx="3" fill="#A9A7FF" />
+<rect x="22" y="1514" width="140" height="168" rx="16" fill="#1D1F2D" stroke="#383B52" stroke-width="1.5" filter="url(#s1)" />
+<text x="35" y="1544" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="600" fill="#ECECF6">QoS Gold</text>
+<rect x="35" y="1588" width="41.5349" height="6" rx="3" fill="#A9A7FF" />
+<rect x="35" y="1601" width="50.3721" height="6" rx="3" fill="#A9A7FF" />
+<rect x="174" y="1514" width="140" height="168" rx="16" fill="#1D1F2D" stroke="#383B52" stroke-width="1.5" filter="url(#s1)" />
+<text x="187" y="1544" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="600" fill="#ECECF6">QoS Silver</text>
+<rect x="187" y="1588" width="43.3023" height="6" rx="3" fill="#A9A7FF" />
+<rect x="187" y="1601" width="52.1395" height="6" rx="3" fill="#A9A7FF" />
+</svg>
