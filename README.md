@@ -61,7 +61,12 @@ These are screenshots of the app replaying recorded model replies. No router was
 
 *The lab, drawn from its containerlab file and startup configs. It is not live status.*
 
-<p><img src="docs/assets/shot-phone-light.webp" width="100%" alt="The same Epipe result at phone width, with the navigation as a bar at the bottom."></p>
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/shot-phone-dark.webp">
+  <img src="docs/assets/shot-phone-light.webp" width="100%" alt="The same Epipe result at phone width, with the navigation as a bar at the bottom.">
+</picture>
+</p>
 
 </details>
 
