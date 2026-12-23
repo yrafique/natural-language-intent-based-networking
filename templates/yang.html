@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}YANG{% endblock %}
+{% block heading %}YANG digests{% endblock %}
+{% block lead %}A short list of allowed paths for each service, small enough to fit in a prompt.{% endblock %}
+{% block mode %}<span class="pill recorded">From files, not live</span>{% endblock %}
+
+{% macro leaves(items, base) %}
+{% for leaf in items or [] %}
+<tr><td><code>{{ leaf.path|replace(base, "") }}</code></td><td>{{ leaf.type }}</td><td>{{ leaf.get("values", [])|join(", ") }}</td><td>{% if leaf.mandatory %}Required{% endif %}</td></tr>
+{% endfor %}
+{% endmacro %}
+{% macro branch(nodes, crumb) %}
+{% for node in nodes or [] %}
+{% set here = crumb ~ node.name ~ ("[" ~ node.key ~ "]" if node.is_list and node.key else "") %}
+<tr class="crumb"><th colspan="4" scope="rowgroup"><code>{{ here }}</code></th></tr>
+{{ leaves(node.leaves, "") }}{{ branch(node.nested, here ~ "/") }}
+{% endfor %}
+{% endmacro %}
+
+{% block body %}
+<nav class="tabs" aria-label="Services">
+  {% for s in services %}<a href="{{ url_for('yang_page', service=s) }}"{% if s == service %} aria-current="page"{% endif %}>{{ s }}</a>{% endfor %}
+</nav>
+<div class="columns wide-left">
+  <section class="card">
+    <h2 class="mono">{{ facet.root }}</h2>
+    <p class="sub">{{ facet.summary }}</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Allowed settings">
+    <table>
+      <thead><tr><th scope="col">Setting</th><th scope="col">Type</th><th scope="col">Values</th><th scope="col">Needed</th></tr></thead>
+      <tbody>{{ leaves(facet.leaves, facet.root) }}{{ branch(facet.nested, "") }}</tbody>
+    </table>
+    </div>
+  </section>
+  <div class="stack">
+    <section class="card"><h2>As the model sees it</h2><pre class="wrap" tabindex="0" aria-label="Digest in the prompt">{{ prompt }}</pre></section>
+    <section class="card"><h2>No digest yet</h2><p class="sub">These services have none, so the digest check is skipped for them.</p><p class="tags">{% for s in without %}<code>{{ s }}</code> {% endfor %}</p></section>
+  </div>
+</div>
+{% endblock %}

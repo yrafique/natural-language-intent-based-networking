@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% from "macros.html" import marked, gate_list %}
+{% block title %}Intent{% endblock %}
+{% block heading %}Intent{% endblock %}
+{% block lead %}Say what the network should do. Read the config before anyone applies it.{% endblock %}
+
+{% set placeholder = "Create an Epipe PLINE-A with service-id 702 between PE1 and PE2" %}
+{% macro chips() %}
+<div class="chip-groups">
+  {% for group, items in examples|groupby("group", case_sensitive=true)|sort(attribute="1.0.n") %}
+  <section>
+    <h3>{{ group }}</h3>
+    <ul class="chips">
+      {% for e in items %}
+      <li><a href="{{ url_for('intent_page', example=e.n) }}"{% if result and result.example == e.n %} aria-current="true"{% endif %} class="{{ 'refused' if e.refused }}">{{ e.label }}{% if e.refused %}<span class="sr"> (refused)</span>{% endif %}</a></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{% block body %}
+<form class="card composer" method="post" action="{{ url_for('intent_page') }}">
+  <label for="intent" class="sr">Your request</label>
+  <div class="field">
+    <div class="echo" aria-hidden="true">{% if result %}{{ marked(result.marked) }}{% else %}{{ text or placeholder }}{% endif %}</div>
+    <textarea id="intent" name="intent" rows="1" maxlength="{{ max_intent }}" required spellcheck="false"{% if error %} aria-invalid="true" aria-describedby="error"{% endif %} placeholder="{{ placeholder }}">{{ result.intent if result else text }}</textarea>
+  </div>
+  {% if error %}<p class="error" id="error" role="alert">{{ error }}</p>{% endif %}
+  <div class="actions">
+    <button type="submit">Generate Config</button>
+    {% if result %}
+    <p class="legend">
+      {% if result.refusal %}<mark class="lost">stopped the request</mark>{% else %}<mark class="said">from your request</mark> <mark class="filled">filled in, so check it</mark>{% endif %}
+    </p>
+    {% else %}
+    <p class="legend">{% if live %}Your request goes to {{ model }}.{% else %}Works offline with {{ examples|length }} recorded requests. To send your own, start it with <code>--live</code>.{% endif %}</p>
+    {% endif %}
+    {% if result %}<details class="examples"><summary>Try another example</summary>{{ chips() }}</details>{% endif %}
+  </div>
+</form>
+
+{% if result %}
+<section class="result" aria-labelledby="verdict">
+  <header class="verdict {{ 'no' if result.refusal else 'yes' }}">
+    <h2 id="verdict">{% if result.refusal %}Refused. No config was produced.{% else %}Config ready to review for {{ result.devices|join(" and ") }}{% endif %}</h2>
+    <p>{{ result.source }}{% if result.attempts > 1 %}, after {{ result.attempts }} tries{% endif %}</p>
+  </header>
+  <section class="card read">
+    <h2>What the model read</h2>
+    <dl>
+      <div><dt>service</dt><dd>{{ result.reply.service_type }}</dd></div>
+      <div><dt>name</dt><dd>{{ result.reply.service_name }}</dd></div>
+      {% for k, v in result.reply.params.items() %}<div><dt>{{ k }}</dt><dd>{{ v|join(", ") if v is sequence and v is not string else v }}</dd></div>{% endfor %}
+    </dl>
+    {% for n in result.notes %}<p class="note">{{ n }}</p>{% endfor %}
+  </section>
+  <div class="columns">
+    <div class="stack">
+      {% if result.refusal %}
+      <section class="card reasons">
+        <h2>Why it stopped</h2>
+        {% for r in result.refusal %}
+        <div>
+          <h3>{{ r.title }}</h3>
+          {% if r.meaning %}<p>{{ r.meaning }}</p>{% endif %}
+          <ul>{% for reason in r.reasons %}<li>{{ reason }}</li>{% endfor %}</ul>
+        </div>
+        {% endfor %}
+      </section>
+      {% else %}
+      {% for r in result.routers %}
+      <section class="card config">
+        <header>
+          <svg aria-hidden="true"><use href="#router"/></svg><h2>{{ r.name }}</h2>
+          <button type="button" class="quiet" data-copy="config-{{ r.name }}" hidden>Copy</button>
+        </header>
+        <pre id="config-{{ r.name }}" tabindex="0" aria-label="Config for {{ r.name }}">{% for line in r.lines %}<code>{{ marked(line) }}
+</code>{% endfor %}</pre>
+        {% if r.filled %}<p class="filled-note">Not in your request, so check: {% for f in r.filled %}<b>{{ f }}</b>{{ ", " if not loop.last }}{% endfor %}</p>{% endif %}
+      </section>
+      {% endfor %}
+      {% endif %}
+    </div>
+    <div class="stack">
+      <section class="card">
+        <h2>Checks</h2>
+        {{ gate_list(result.gates, brief=true) }}
+        {% if result.example %}<p class="next"><a href="{{ url_for('pipeline_page', example=result.example) }}">Follow this request through the pipeline</a></p>{% endif %}
+      </section>
+    </div>
+  </div>
+  {% if result.verify %}
+  <section class="card after">
+    <h2>After you apply it, confirm with</h2>
+    <ul>{% for v in result.verify %}<li><code>{{ v }}</code></li>{% endfor %}</ul>
+  </section>
+  {% endif %}
+</section>
+{% else %}
+<section class="card" aria-labelledby="examples">
+  <h2 id="examples">Examples</h2>
+  <p class="sub">Each one runs the real pipeline on a reply saved from {{ saved.model }} on {{ saved.date[:10] }}. A ring marks the {{ examples|selectattr("refused")|list|length }} it refuses.</p>
+  {{ chips() }}
+</section>
+{% endif %}
+{% endblock %}

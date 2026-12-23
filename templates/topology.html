@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Topology{% endblock %}
+{% block heading %}Topology{% endblock %}
+{% block lead %}The two-router lab, drawn from its containerlab file and startup configs.{% endblock %}
+{% block mode %}<span class="pill recorded">From files, not live</span>{% endblock %}
+{% block body %}
+<section class="card">
+  <h2 class="mono">{{ lab_name }}</h2>
+  <ol class="topo">
+    {% for n in nodes %}
+    <li class="node {{ 'is-router' if n.router }}">
+      <svg aria-hidden="true"><use href="#{{ 'router' if n.router else 'client' }}"/></svg>
+      <h3>{{ n.name|upper if n.router else n.name }}</h3>
+      <p>{% if n.router %}<span>{{ n.system }}</span><span>AS {{ n.asn }}</span>{% else %}<span>Linux client</span>{% endif %}</p>
+    </li>
+    {% if not loop.last %}{% set l = links[loop.index0] %}
+    <li class="link {{ l.role }}">
+      <p class="role">{{ l.role }}</p>
+      <div class="wire" aria-hidden="true"></div>
+      <p class="net">{{ l.network }}</p>
+      <p class="ends"><span>{{ l.ports[0] }}</span><span>{{ l.ports[1] }}</span></p>
+    </li>
+    {% endif %}
+    {% endfor %}
+  </ol>
+</section>
+<div class="columns wide-left">
+  <section class="card">
+    <h2>Router interfaces</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="Router interfaces">
+    <table>
+      <thead><tr><th scope="col">Router</th><th scope="col">Interface</th><th scope="col">Port</th><th scope="col">Address</th><th scope="col">Role</th></tr></thead>
+      <tbody>{% for r in rows %}<tr><th scope="row">{{ r.router }}</th><td><code>{{ r.name }}</code></td><td><code>{{ r.port or "none" }}</code></td><td><code>{{ r.address }}</code></td><td>{{ r.role|capitalize }}</td></tr>{% endfor %}</tbody>
+    </table>
+    </div>
+  </section>
+  <section class="card">
+    <h2>What the model is told</h2>
+    <p class="sub">Names and ports from this file go into the prompt, so the model picks from interfaces that exist.</p>
+    <pre class="wrap" tabindex="0" aria-label="Device context">{{ context }}</pre>
+    <p class="sub">The lab itself needs your own SR OS simulator image and licence. This page works without it.</p>
+  </section>
+</div>
+{% endblock %}

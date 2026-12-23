@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% from "macros.html" import marked, gate_list %}
+{% block title %}Pipeline{% endblock %}
+{% block heading %}Pipeline{% endblock %}
+{% block lead %}One step uses a model. Everything after it is ordinary Python.{% endblock %}
+{% block mode %}<span class="pill recorded">Recorded replies</span>{% endblock %}
+{% block body %}
+<form class="card tracer" method="get">
+  <label for="example">Follow</label>
+  <select id="example" name="example">
+    {% for e in examples %}<option value="{{ e.n }}"{% if e.n == result.example %} selected{% endif %}>{{ e.label }}{{ " (refused)" if e.refused }}</option>{% endfor %}
+  </select>
+  <button type="submit">Trace</button>
+  <blockquote>{{ marked(result.marked) }}</blockquote>
+</form>
+
+<ol class="phases">
+  <li class="you">
+    <header><svg aria-hidden="true"><use href="#yang"/></svg><h2>Ground</h2><p>Python adds facts to the request</p></header>
+    <div class="step"><h3>Service guess</h3><p>Keywords point to <b>{{ service or "no service" }}</b>.</p><code class="where">_preclassify_service_type</code></div>
+    <div class="step"><h3>YANG digest</h3><p>{% if digest %}Allowed paths and types for {{ service }}, SR OS {{ digest.os_version }}.{% else %}There is none for {{ service or "this request" }}, so the prompt goes without.{% endif %}</p><code class="where">facet_prompt_block</code></div>
+    <div class="step"><h3>Real interfaces</h3><p>Ports and names on {{ result.devices|join(" and ") }}, read from the lab file.</p><code class="where">_build_device_context</code></div>
+  </li>
+  <li class="model">
+    <header><svg aria-hidden="true"><use href="#intent"/></svg><h2>Read</h2><p>The only step that uses a model</p></header>
+    <div class="step"><h3>Values, as JSON</h3><pre tabindex="0" aria-label="Model reply">{{ {"service_type": result.reply.service_type, "service_name": result.reply.service_name, "params": result.reply.params}|json_pretty }}</pre><code class="where">IntentExtraction</code></div>
+    <div class="step"><p>{{ result.source }}.</p></div>
+  </li>
+  <li class="code">
+    <header><svg aria-hidden="true"><use href="#pipeline"/></svg><h2>Build</h2><p>The same values always give the same lines</p></header>
+    {% if result.paths %}
+    <div class="step"><h3>Config paths</h3>
+      <ul class="paths">{% for path in result.paths[result.devices[0]] %}<li><code>{% for part in path.split("/")[1:] %}/<wbr>{{ part }}{% endfor %}</code></li>{% endfor %}</ul>
+      <code class="where">yang_map</code></div>
+    <div class="step"><h3>MD-CLI text</h3>
+      <p>{% if result.routers %}{% for r in result.routers %}<b>{{ r.name }}</b> {{ r.lines|length }} line{{ "s" if r.lines|length != 1 }}{{ ", " if not loop.last }}{% endfor %}. {{ result.routers[0].name }} starts with:</p>
+      <ul class="paths">{% for line in result.routers[0].lines[:4] %}<li><code>{{ marked(line) }}</code></li>{% endfor %}</ul>{% else %}Written for checking, then thrown away.</p>{% endif %}<code class="where">_ops_to_mdcli</code></div>
+    {% else %}
+    <div class="step stopped"><h3>Stopped here</h3><p>{{ result.gates[1].reason }}</p><code class="where">yang_map</code></div>
+    {% endif %}
+  </li>
+  <li class="check">
+    <header><svg aria-hidden="true"><use href="#pass"/></svg><h2>Check</h2><p>Anything lost means no config</p></header>
+    {{ gate_list(result.gates[2:]) }}
+  </li>
+</ol>
+
+<section class="card outcome {{ 'no' if result.refusal else 'yes' }}">
+  <div>
+    <h2>{% if result.refusal %}Refused, with no config{% else %}Ready for a person to review{% endif %}</h2>
+    <p>{% if result.refusal %}{{ result.refusal|map(attribute="title")|join(". ") }}.{% else %}Nothing is applied from here. You read it, then you decide.{% endif %}</p>
+  </div>
+  <a class="button" href="{{ url_for('intent_page', example=result.example) }}">{{ "See Why" if result.refusal else "See the Config" }}</a>
+</section>
+
+<div class="columns even">
+  <details class="card"><summary>The prompt this request builds, {{ "{:,}".format(result.prompt|length) }} characters</summary><pre tabindex="0" aria-label="Prompt">{{ result.prompt }}</pre></details>
+  <details class="card"><summary>The {{ checks|length }} structure checks</summary><ol>{% for c in checks %}<li>{{ c|capitalize }}</li>{% endfor %}</ol></details>
+</div>
+{% endblock %}

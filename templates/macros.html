@@ -1,0 +1,12 @@
+{% macro marked(parts) %}{% for text, mark in parts %}{% if mark %}<mark class="{{ mark }}">{{ text }}</mark>{% else %}{{ text }}{% endif %}{% endfor %}{% endmacro %}
+
+{% macro gate_list(gates, brief=false) %}
+<ol class="gates">
+  {% for g in gates %}
+  <li class="{{ g.state }}">
+    <svg class="state" role="img" aria-label="{{ {'pass': 'Passed', 'fail': 'Refused', 'warn': 'Check this', 'skip': 'Not run', 'none': 'Not reached'}[g.state] }}"><use href="#{{ g.state }}"/></svg>
+    <div><h3>{{ g.title }}</h3><p>{% if brief and g.state == 'fail' %}Stopped the request, for the reasons listed.{% else %}{{ g.reason }}{% endif %}</p></div>
+  </li>
+  {% endfor %}
+</ol>
+{% endmacro %}

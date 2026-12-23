@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>{% block title %}{% endblock %} · Intent-Based Networking</title>
+<link rel="icon" href="{{ url_for('icon') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="intent" viewBox="0 0 24 24"><path d="M5 4.5h14a2.5 2.5 0 0 1 2.5 2.5v7a2.5 2.5 0 0 1-2.5 2.500h-6.500L8 20.500v-4H5A2.5 2.5 0 0 1 2.5 14V7A2.5 2.5 0 0 1 5 4.500Z"/><path d="M7.5 9h9M7.5 12.300h5"/></symbol>
+  <symbol id="pipeline" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 6h6a3.5 3.5 0 0 1 0 6.500h-3a3 3 0 0 0 0 5.500h6"/></symbol>
+  <symbol id="topology" viewBox="0 0 24 24"><rect x="2.5" y="8.5" width="7" height="7" rx="2"/><rect x="14.5" y="8.5" width="7" height="7" rx="2"/><path d="M9.5 12h5"/></symbol>
+  <symbol id="yang" viewBox="0 0 24 24"><path d="M5 3.500v14a2 2 0 0 0 2 2h4M5 9.500h6"/><rect x="11" y="6.8" width="9.5" height="5.4" rx="1.7"/><rect x="11" y="16.5" width="9.5" height="5" rx="1.7"/></symbol>
+  <symbol id="router" viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="10" rx="2.5"/><path d="M6 12h.01M9.2 12h.01M13 10v4M16 10v4M19 10v4"/></symbol>
+  <symbol id="client" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2.2"/><path d="M8.5 20h7M12 16.500V20"/></symbol>
+  <symbol id="pass" viewBox="0 0 24 24"><path d="m6.5 12.5 3.7 3.7 7.3-8"/></symbol>
+  <symbol id="fail" viewBox="0 0 24 24"><path d="m7.5 7.5 9 9M16.5 7.500l-9 9"/></symbol>
+  <symbol id="warn" viewBox="0 0 24 24"><path d="M12 6.500v7M12 17.300v.01"/></symbol>
+  <symbol id="skip" viewBox="0 0 24 24"><path d="M7.5 12h9"/></symbol>
+  <symbol id="none" viewBox="0 0 24 24"><path d="M12 12v.01"/></symbol>
+</svg>
+<a class="skip-link" href="#main">Skip to content</a>
+<aside class="sidebar">
+  <a class="brand" href="{{ url_for('intent_page') }}">
+    <img src="{{ url_for('icon') }}" width="40" height="40" alt="">
+    <span><strong>Intent-Based Networking</strong><small>Plain English to SR OS</small></span>
+  </a>
+  <nav aria-label="Pages">
+    {% for name, label, endpoint in (("intent", "Intent", "intent_page"), ("pipeline", "Pipeline", "pipeline_page"), ("topology", "Topology", "topology_page"), ("yang", "YANG", "yang_page")) %}
+    <a href="{{ url_for(endpoint) }}"{% if page == name %} aria-current="page"{% endif %}><svg aria-hidden="true"><use href="#{{ name }}"/></svg>{{ label }}</a>
+    {% endfor %}
+  </nav>
+</aside>
+<main id="main" tabindex="-1">
+  <header class="bar">
+    <div><h1>{% block heading %}{% endblock %}</h1><p>{% block lead %}{% endblock %}</p></div>
+    {% block mode %}{% if live %}<span class="pill">Live model<span class="more">: {{ model }}</span></span>{% else %}<span class="pill recorded">Recorded replies</span>{% endif %}{% endblock %}
+  </header>
+  {% block body %}{% endblock %}
+</main>
+</body>
+</html>
